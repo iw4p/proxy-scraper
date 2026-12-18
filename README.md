@@ -1,99 +1,84 @@
 # Proxy Scraper and Checker
 
-[![Tests](https://github.com/iw4p/proxy-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/iw4p/proxy-scraper/actions/workflows/tests.yml)
+[![Tests](https://github.com/Awrsha/proxy-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/Awrsha/proxy-scraper/actions/workflows/tests.yml)
 [![Downloads](https://static.pepy.tech/badge/proxyz)](https://pepy.tech/project/proxyz)
-[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20work-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/nimaakbarzadeh)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20work-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/nimaakbarzadeh)
 
-Scrape more than 1K HTTP - HTTPS - SOCKS4 - SOCKS5 proxies in less than 2 seconds.
+A pair of command-line tools for collecting public HTTP, HTTPS, SOCKS4, and SOCKS5 proxies, then checking which proxies respond.
 
-Scraping fresh public proxies from different sources:
+## Get started
 
-- [sslproxies.org](http://sslproxies.org) (HTTP, HTTPS)
-- [free-proxy-list.net](http://free-proxy-list.net) (HTTP, HTTPS)
-- [us-proxy.org](http://us-proxy.org) (HTTP, HTTPS)
-- [socks-proxy.net](http://socks-proxy.net) (Socks4, Socks5)
-- [proxyscrape.com](https://proxyscrape.com) (HTTP, Socks4, Socks5)
-- [proxy-list.download](https://www.proxy-list.download) (HTTP, HTTPS, Socks4, Socks5)
-- [geonode.com](https://geonode.com) (HTTP, HTTPS, Socks4, Socks5)
-
-## Installation
-
-You can install the package directly from PyPI using `pip`:
+Install the package from PyPI:
 
 ```bash
-pip install proxyz
+python -m pip install proxyz
 ```
 
-Alternatively, you can install dependencies manually if you're working from the source code:
+Collect HTTP proxies and check the results:
 
 ```bash
-pip3 install -r requirements.txt
+proxy_scraper -p http -o output.txt
+proxy_checker -p http -l output.txt -s google.com
 ```
 
-## Usage
+The checker updates the list file in place, keeping only proxies that respond to the check.
 
-### Using the Command-Line Interface
+## Choose a proxy type
 
-Once installed via `pip`, you can use the command-line tools `proxy_scraper` and `proxy_checker` directly.
+The scraper accepts `http`, `https`, `socks4`, and `socks5`. Use `socks` to collect both SOCKS4 and SOCKS5 proxies into one list.
 
-#### For Scraping Proxies:
+The checker accepts `http`, `https`, `socks4`, or `socks5`. When checking SOCKS proxies, choose one version at a time; a combined `socks` list can contain both.
 
 ```bash
-proxy_scraper -p http
+proxy_scraper -p socks4 -o socks4.txt
+proxy_checker -p socks4 -l socks4.txt -s google.com
 ```
 
-- With `-p` or `--proxy`, you can choose your proxy type. Supported proxy types are: **HTTP - HTTPS - Socks (Both 4 and 5) - Socks4 - Socks5**.
-- With `-o` or `--output`, specify the output file name where the proxies will be saved. (Default is **output.txt**).
-- With `-v` or `--verbose`, increase output verbosity.
-- With `-h` or `--help`, show the help message.
+Sources include [spys.me](https://spys.me), [ProxyScrape](https://proxyscrape.com), [GeoNode](https://proxylist.geonode.com), [proxy-list.download](https://www.proxy-list.download), [sslproxies.org](https://sslproxies.org), [free-proxy-list.net](https://free-proxy-list.net), [us-proxy.org](https://us-proxy.org), [socks-proxy.net](https://socks-proxy.net), [LunaProxy](https://freeproxy.lunaproxy.com), and community-maintained lists on GitHub. Availability and formats may change as these sources evolve.
 
-#### For Checking Proxies:
+## Command options
+
+### `proxy_scraper`
+
+- `-p`, `--proxy`: Proxy type to collect (required).
+- `-o`, `--output`: Output file (default: `output.txt`).
+- `-v`, `--verbose`: Print progress details.
+- `-h`, `--help`: Show all options.
+
+### `proxy_checker`
+
+- `-p`, `--proxy`: Proxy type to check (default: `http`).
+- `-l`, `--list`: Proxy list file (default: `output.txt`).
+- `-s`, `--site`: Host to check against (default: `https://google.com/`; for example, `google.com`).
+- `-t`, `--timeout`: Timeout in seconds (default: `20`).
+- `-r`, `--random_agent`: Use a random user agent for each proxy.
+- `-v`, `--verbose`: Print check details.
+- `-h`, `--help`: Show all options.
+
+## Run from source
+
+Clone the repository, install its dependencies, then run either script:
 
 ```bash
-proxy_checker -p http -t 20 -s https://google.com -l output.txt
+git clone https://github.com/Awrsha/proxy-scraper.git
+cd proxy-scraper
+python -m pip install -r requirements.txt
+python proxyScraper.py -p http -o output.txt
+python proxyChecker.py -p http -l output.txt -s google.com
 ```
 
-- With `-t` or `--timeout`, set the timeout in seconds after which the proxy is considered dead. (Default is **20**).
-- With `-p` or `--proxy`, check HTTPS, HTTP, SOCKS4, or SOCKS5 proxies. (Default is **HTTP**).
-- With `-l` or `--list`, specify the path to your proxy list file. (Default is **output.txt**).
-- With `-s` or `--site`, check proxies against a specific website like google.com. (Default is **https://google.com**).
-- With `-r` or `--random_agent`, use a random user agent per proxy.
-- With `-v` or `--verbose`, increase output verbosity.
-- With `-h` or `--help`, show the help message.
+## Responsible use
 
-### Running Directly from Source
-
-If you prefer running the scripts directly from the source code, you can use the following commands:
-
-#### For Scraping:
-
-```bash
-python3 proxyScraper.py -p http
-```
-
-#### For Checking:
-
-```bash
-python3 proxyChecker.py -p http -t 20 -s https://google.com -l output.txt
-```
-
-## Good to Know
-
-- Dead proxies will be removed, and only alive proxies will remain in the output file.
-- This script is capable of scraping SOCKS proxies, but `proxyChecker` currently only checks HTTP(S) proxies.
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=iw4p/proxy-scraper&type=Date)](https://star-history.com/#iw4p/proxy-scraper&Date)
+These tools collect public proxies. Their availability and behavior can change without notice. Public proxies are operated by third parties and may monitor or alter traffic; do not send them passwords, personal information, or other sensitive data. Use them only where you have permission.
 
 ## Contributing
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Bug reports, ideas, and pull requests are welcome. For larger changes, open an issue first so the approach can be discussed. The [contributing guide](CONTRIBUTING.md) explains the development and review workflow.
 
-### Issues
+## Star history
 
-Feel free to submit issues and enhancement requests or contact me via [vida.page/nima](https://vida.page/nima).
+[![Star history chart](https://api.star-history.com/svg?repos=Awrsha/proxy-scraper&type=Date)](https://star-history.com/#Awrsha/proxy-scraper&Date)
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+This project is distributed under the [MIT License](LICENSE).

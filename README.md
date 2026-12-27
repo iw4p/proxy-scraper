@@ -1,8 +1,10 @@
 # Proxy Scraper and Checker
 
-[![Tests](https://github.com/Awrsha/proxy-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/Awrsha/proxy-scraper/actions/workflows/tests.yml)
+[![Tests](https://github.com/iw4p/proxy-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/iw4p/proxy-scraper/actions/workflows/tests.yml)
 [![Downloads](https://static.pepy.tech/badge/proxyz)](https://pepy.tech/project/proxyz)
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20work-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/nimaakbarzadeh)
+[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20work-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/nimaakbarzadeh)
+
+Scrape more than 1K HTTP - HTTPS - SOCKS4 - SOCKS5 proxies in less than 2 seconds.
 
 A pair of command-line tools for collecting public HTTP, HTTPS, SOCKS4, and SOCKS5 proxies, then checking which proxies respond.
 
@@ -49,7 +51,7 @@ Sources include [spys.me](https://spys.me), [ProxyScrape](https://proxyscrape.co
 
 - `-p`, `--proxy`: Proxy type to check (default: `http`).
 - `-l`, `--list`: Proxy list file (default: `output.txt`).
-- `-s`, `--site`: Host to check against (default: `https://google.com/`; for example, `google.com`).
+- `-s`, `--site`: URL to check against (default: [https://google.com/](https://google.com/)).
 - `-t`, `--timeout`: Timeout in seconds (default: `20`).
 - `-r`, `--random_agent`: Use a random user agent for each proxy.
 - `-v`, `--verbose`: Print check details.
@@ -60,7 +62,7 @@ Sources include [spys.me](https://spys.me), [ProxyScrape](https://proxyscrape.co
 Clone the repository, install its dependencies, then run either script:
 
 ```bash
-git clone https://github.com/Awrsha/proxy-scraper.git
+git clone https://github.com/iw4p/proxy-scraper.git
 cd proxy-scraper
 python -m pip install -r requirements.txt
 python proxyScraper.py -p http -o output.txt
@@ -73,11 +75,11 @@ These tools collect public proxies. Their availability and behavior can change w
 
 ## Contributing
 
-Bug reports, ideas, and pull requests are welcome. For larger changes, open an issue first so the approach can be discussed. The [contributing guide](CONTRIBUTING.md) explains the development and review workflow.
+Bug reports, ideas, and pull requests are welcome. For larger changes, open an issue first so the approach can be discussed. The [contributing guide](CONTRIBUTING.md) explains the development and review workflow. Feel free to submit issues and enhancement requests or contact me via [vida.page/nima](https://vida.page/nima).
 
 ## Star history
 
-[![Star history chart](https://api.star-history.com/svg?repos=Awrsha/proxy-scraper&type=Date)](https://star-history.com/#Awrsha/proxy-scraper&Date)
+[![Star history chart](https://api.star-history.com/svg?repos=iw4p/proxy-scraper&type=Date)](https://star-history.com/#iw4p/proxy-scraper&Date)
 
 ## License
 

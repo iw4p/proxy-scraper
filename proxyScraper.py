@@ -1,8 +1,6 @@
 import argparse
 import asyncio
-import platform
 import re
-import sys
 import time
 
 import httpx
@@ -227,16 +225,7 @@ def main():
     )
     args = parser.parse_args()
 
-    if sys.version_info >= (3, 7) and platform.system() == 'Windows':
-        loop = asyncio.get_event_loop()
-        loop.run_until_complete(scrape(args.proxy, args.output, args.verbose))
-        loop.close()
-    elif sys.version_info >= (3, 7):
-        asyncio.run(scrape(args.proxy, args.output, args.verbose))
-    else:
-        loop = asyncio.get_event_loop()
-        loop.run_until_complete(scrape(args.proxy, args.output, args.verbose))
-        loop.close()
+    asyncio.run(scrape(args.proxy, args.output, args.verbose))
 
 if __name__ == "__main__":
     main()
